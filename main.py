@@ -23,6 +23,8 @@ def validate(text):
     """Gate check: UTF-8, 1..140 chars, one line, not blank."""
     if not text.strip():
         raise ValueError("joke must not be blank")
+    if text != text.strip():
+        raise ValueError("joke must not pad its edges")
     if "\n" in text:
         raise ValueError("joke must be one line")
     if not 1 <= len(text) <= MAX_CHARS:
